@@ -1,0 +1,63 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library System Login</title>
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="admin_log.css">
+</head>
+
+<body>
+
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="logo"><img src="librarylogo-removebg.png" alt=""></div>
+      <h1>College of Engineering Library</h1>
+      <p>Welcome</p>
+    </div>
+
+    <form method="get" action="report.html">
+      <!-- ROLE DROPDOWN -->
+      <div class="form-group">
+        <label>Select Role</label>
+        <div class="input-box">
+          <i class='bx bx-shield-quarter'></i>
+          <select name="role" required>
+            <option value="" disabled selected>Choose role</option>
+            <option>Administrator</option>
+            <option>Acquisitions Librarian</option>
+            <option>Acquisitions Staff</option>
+            <option>Finance Officer</option>
+            <option>Collection Development Librarian</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="form-group">
+        <label>Name</label>
+        <div class="input-box">
+          <i class='bx bxs-user'></i>
+          <input type="text" name="name" placeholder="Enter Name" required>
+        </div>
+        <label>Password</label>
+        <div class="input-box">
+          <i class='bx bx-lock-alt'></i>
+          <input type="password" name="password" placeholder="Enter access password" required>
+        </div>
+      </div>
+
+      <button type="submit" name="login" class="btn-login">Access System</button>
+    </form>
+
+    <div class="login-footer">
+      <small>Authorized library personnel only</small>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

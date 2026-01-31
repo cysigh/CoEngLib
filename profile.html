@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>User Profile</title>
+<link rel="stylesheet" href="profile.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <h1>College of Engineering Library</h1>
+
+  <div class="user-menu">
+    <span>
+      <i class='bx bx-user-circle'></i> Librarian
+    </span>
+    <div class="user-dropdown">
+      <a href="#" class="active"><i class='bx bx-user'></i> Profile</a>
+      <a href="#"><i class='bx bx-log-out'></i> Logout</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h3>User Panel</h3>
+  <a href="report.html">Reports</a>
+  <a href="coeng.html">Bibliographic Records</a>
+  <a href="history.html">History</a>
+  <a href="archive.html">Archive</a>
+  <a href="settings.html">Settings</a>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="content">
+
+  <div class="section-header">
+    <h2>My Profile</h2>
+  </div>
+
+  <div class="profile-layout">
+
+    <!-- PROFILE CARD -->
+    <div class="profile-card">
+      <i class='bx bx-user-circle'></i>
+      <h3>Librarian</h3>
+      <p>Role: Acquisitions Librarian</p>
+    </div>
+
+    <!-- PROFILE DETAILS -->
+    <div class="table-wrapper" style="padding:20px">
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" value="Maria L. Santos" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Assigned Role</label>
+        <input type="text" value="Acquisitions Librarian" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Department</label>
+        <input type="text" value="College of Engineering Library" disabled>
+      </div>
+
+      <div class="form-group">
+        <label>Last Login</label>
+        <input type="text" value="Jan 29, 2026 – 9:12 AM" disabled>
+      </div>
+
+      <hr style="border:none;border-top:1px solid var(--line);margin:20px 0">
+
+      <h3 style="font-size:15px;margin-bottom:10px">Change Password</h3>
+
+      <div class="form-group">
+        <label>Current Password</label>
+        <input type="password">
+      </div>
+
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password">
+      </div>
+
+      <div class="form-group">
+        <label>Confirm New Password</label>
+        <input type="password">
+      </div>
+
+      <button class="btn primary">Update Password</button>
+
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Library Records Database</title>
+<link rel="stylesheet" href="coeng.css">
+<link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+
+<div class="topbar">
+  <h1>College of Engineering Library</h1>
+  <div class="user-menu">
+    <span><i class='bx bx-user-circle'></i> Librarian</span>
+    <div class="user-dropdown">
+      <a href="#">Profile</a>
+      <a href="#">Logout</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrapper">
+
+<div class="sidebar">
+  <h3>Library Modules</h3>
+  <a href="report.html">Reports</a>
+  <a href="#" class="active">Bibliographic Records</a>
+  <a href="history.html">History</a>
+  <a href="archive.html">Archive</a>
+  <a href="settings.html">Settings</a>
+</div>
+
+<div class="content">
+
+<div class="section-header">
+<h2>Bibliographic Records</h2>
+<div class="actions">
+  <input type="text" id="searchInput" placeholder="Search database…">
+    <select id="statusFilter" class="filter-select">
+      <option value="">All Status</option>
+      <option value="Found">Found</option>
+      <option value="On-Loan">On-Loan</option>
+      <option value="For Repair">For Repair</option>
+      <option value="Deselected">Deselected</option>
+      <option value="Missing">Missing</option>
+      <option value="Lost">Lost</option>
+      <option value="Lost & Paid For">Lost & Paid For</option>
+      <option value="Lost & Replaced">Lost & Replaced</option>
+      <option value="Relieved from Accountability">Relieved from Accountability</option>
+      <option value="Transferred">Transferred</option>
+      <option value="Other">Other</option>
+    </select>
+  <button class="btn primary" id="newBtn">New Record</button>
+  <button class="btn edt" id="editBtn">Edit</button>
+  <button class="btn rmv" id="removeBtn">Remove</button>
+  <button class="btn secondary" id="cancelRemoveBtn" style="display:none;">Cancel</button>
+</div>
+</div>
+
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+  <th class="checkCol" style="display:none;"></th>
+  <th>Accession Number</th>
+  <th>Call Number</th>
+  <th>Bibliographic Description</th>
+  <th>Acquisition Cost</th>
+  <th>Status</th>
+  <th>Location</th>
+  <th>Remarks</th>
+</tr>
+</thead>
+
+<tbody id="tableBody">
+<tr>
+  <td class="checkCol" style="display:none;"><input type="checkbox" class="rowCheck"></td>
+  <td class="editable">2024-031</td>
+  <td class="editable">QA76.9</td>
+  <td class="editable">Data Structures and Algorithms</td>
+  <td class="editable">₱1,200</td>
+  <td>
+    <select class="statusSelect" disabled>
+      <option selected>Found</option>
+      <option>On-Loan</option>
+      <option>For Repair</option>
+      <option>Deselected</option>
+      <option>Missing</option>
+      <option>Lost</option>
+      <option>Lost & Paid For</option>
+      <option>Lost & Replaced</option>
+      <option>Relieved from Accountability</option>
+      <option>Transferred</option>
+      <option>Other</option>
+    </select>
+  </td>
+  <td class="editable">Engineering – Shelf B</td>
+  <td class="editable">Jan 18, 2026</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="footer-note">Showing records</div>
+
+</div>
+</div>
+
+<script>
+/* ================= GLOBAL STATES ================= */
+let isEditing = false;
+let deleteMode = false;
+
+/* ================= NEW RECORD ================= */
+newBtn.onclick = () => {
+Swal.fire({
+title:"New Bibliographic Record",
+html:`
+<input id="a" class="swal2-input" placeholder="Accession Number">
+<input id="c" class="swal2-input" placeholder="Call Number">
+<input id="d" class="swal2-input" placeholder="Description">
+<input id="co" class="swal2-input" placeholder="Cost">
+<input id="l" class="swal2-input" placeholder="Location">`,
+confirmButtonText:"Add Record",
+preConfirm:()=>{
+tableBody.insertAdjacentHTML("beforeend",`
+<tr>
+<td class="checkCol" style="display:none;"><input type="checkbox" class="rowCheck"></td>
+<td class="editable">${a.value}</td>
+<td class="editable">${c.value}</td>
+<td class="editable">${d.value}</td>
+<td class="editable">${co.value}</td>
+<td>
+<select class="statusSelect" disabled>
+<option>Found</option><option>On-Loan</option><option>For Repair</option>
+<option>Deselected</option><option>Missing</option><option>Lost</option>
+<option>Lost & Paid For</option><option>Lost & Replaced</option>
+<option>Relieved from Accountability</option><option>Transferred</option><option>Other</option>
+</select>
+</td>
+<td class="editable">${l.value}</td>
+<td class="editable">${new Date().toLocaleDateString()}</td>
+</tr>`);
+}});
+};
+
+/* ================= EDIT / SAVE ================= */
+editBtn.onclick = () => {
+isEditing = !isEditing;
+
+document.querySelectorAll(".editable").forEach(td=>{
+  td.contentEditable = isEditing;
+  td.style.background = isEditing ? "#fff7ed" : "";
+});
+
+document.querySelectorAll(".statusSelect").forEach(sel=>{
+  sel.disabled = !isEditing;
+});
+
+editBtn.textContent = isEditing ? "Save" : "Edit";
+
+if(!isEditing){
+Swal.fire({
+icon:"success",
+title:"Changes saved",
+timer:800,
+showConfirmButton:false
+});
+}
+};
+
+/* ================= REMOVE ================= */
+const removeBtn = document.getElementById("removeBtn");
+const cancelRemoveBtn = document.getElementById("cancelRemoveBtn");
+
+let removeMode = false;
+
+removeBtn.onclick = () => {
+
+  // ENTER REMOVE MODE
+  if (!removeMode) {
+    removeMode = true;
+
+    // Show checkboxes
+    document.querySelectorAll(".checkCol").forEach(c => {
+      c.style.display = "table-cell";
+    });
+
+    // Change button text & show Cancel
+    removeBtn.textContent = "Confirm Remove";
+    cancelRemoveBtn.style.display = "inline-block";
+
+    Swal.fire({
+      icon: "info",
+      title: "Select records to remove",
+      timer: 1200,
+      showConfirmButton: false
+    });
+
+    return;
+  }
+
+  // CONFIRM DELETE
+  const selected = document.querySelectorAll(".rowCheck:checked");
+
+  if (selected.length === 0) {
+    Swal.fire({
+      icon: "warning",
+      title: "No records selected",
+      timer: 1200,
+      showConfirmButton: false
+    });
+    return;
+  }
+
+  Swal.fire({
+    title: "Remove selected records?",
+    text: "This action cannot be undone.",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonText: "Yes, remove"
+  }).then(res => {
+    if (res.isConfirmed) {
+      selected.forEach(cb => cb.closest("tr").remove());
+
+      Swal.fire({
+        icon: "success",
+        title: "Record(s) removed",
+        timer: 1200,
+        showConfirmButton: false
+      });
+    }
+    exitRemoveMode();
+  });
+};
+
+// CANCEL BUTTON
+cancelRemoveBtn.onclick = () => {
+  exitRemoveMode();
+};
+
+// EXIT REMOVE MODE FUNCTION
+function exitRemoveMode() {
+  removeMode = false;
+
+  document.querySelectorAll(".checkCol").forEach(c => {
+    c.style.display = "none";
+  });
+
+  document.querySelectorAll(".rowCheck").forEach(cb => cb.checked = false);
+
+  removeBtn.textContent = "Remove";
+  cancelRemoveBtn.style.display = "none"; // ✅ THIS HIDES THE CANCEL BUTTON
+}
+
+
+/* ================= SEARCH ================= */
+searchInput.onkeyup = function(){
+const v = this.value.toLowerCase();
+document.querySelectorAll("#tableBody tr").forEach(r=>{
+r.style.display = r.innerText.toLowerCase().includes(v) ? "" : "none";
+});
+};
+
+/* ================= FILTER ================= */
+const statusFilter = document.getElementById("statusFilter");
+
+statusFilter.onchange = function () {
+  const value = this.value;
+
+  document.querySelectorAll("tbody tr").forEach(row => {
+    const status = row.querySelector(".statusSelect").value;
+
+    if (value === "" || status === value) {
+      row.style.display = "";
+    } else {
+      row.style.display = "none";
+    }
+  });
+};
+</script>
+
+</body>
+</html>
